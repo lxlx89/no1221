@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title>爱心跳动</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        /* 响应式爱心大小 */
+        .heart {
+            position: relative;
+            /* 使用视窗宽度的百分比来确保在所有设备上都合适 */
+            width: 25vw;
+            height: 22.5vw;
+            max-width: 150px;
+            max-height: 135px;
+            animation: heartbeat 1s infinite ease-in-out;
+        }
+        
+        .heart:before,
+        .heart:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 52%;
+            height: 80%;
+            border-radius: 50% 50% 0 0;
+            background: #e63946;
+        }
+        
+        .heart:before {
+            left: 50%;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+        
+        .heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+        
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+            14% {
+                transform: scale(1.3);
+            }
+            28% {
+                transform: scale(1);
+            }
+            42% {
+                transform: scale(1.3);
+            }
+            70% {
+                transform: scale(1);
+            }
+        }
+        
+        /* 响应式消息文本 */
+        .message {
+            position: absolute;
+            top: 60%;
+            color: #e63946;
+            font-size: clamp(16px, 5vw, 24px);
+            font-family: -apple-system, BlinkMacSystemFont, 'Arial', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            text-align: center;
+            opacity: 0.9;
+            padding: 0 10px;
+        }
+        
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        
+        /* 针对移动设备优化 */
+        @media (max-width: 768px) {
+            .heart {
+                width: 30vw;
+                height: 27vw;
+            }
+            
+            .message {
+                top: 65%;
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .heart {
+                width: 35vw;
+                height: 31.5vw;
+            }
+            
+            .message {
+                top: 70%;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="stars" class="stars"></div>
+    <div class="heart"></div>
+    <div class="message">❤️ 心跳的感觉 ❤️</div>
+
+    <script>
+        // 创建星星背景
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // 页面加载时创建星星
+        window.onload = function() {
+            createStars();
+        };
+    </script>
+</body>
+</html>
